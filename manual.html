@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yapr manual — keys, formatting, contacts, groups, settings</title>
+<meta name="description" content="The yapr manual: keybindings, message formatting, themes, contacts, group chats, settings, and troubleshooting.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">yapr</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="manual.html" aria-current="page">Manual</a>
+    <a href="security.html">Security</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Manual</h1>
+  <p class="lede">Everything yapr does, on one page. Shortcuts stand down while typing in any text field, except <kbd>Tab</kbd>.</p>
+  <div class="toc">
+    <a href="#keys">Keybindings</a>
+    <a href="#messages">Messages &amp; receipts</a>
+    <a href="#formatting">Formatting &amp; themes</a>
+    <a href="#contacts">Contacts &amp; nicknames</a>
+    <a href="#groups">Group chats</a>
+    <a href="#settings">Settings</a>
+    <a href="#trouble">Troubleshooting</a>
+    <a href="#data">Data &amp; files</a>
+  </div>
+
+  <section class="doc" id="keys">
+    <h2>Keybindings</h2>
+    <table class="keys">
+      <tr><th>Keys</th><th>Where / what</th></tr>
+      <tr><td><kbd>Tab</kbd> / <kbd>t</kbd></td><td>Global: cycle sidebar → thread → details → textbox / jump straight to the textbox</td></tr>
+      <tr><td><kbd>q</kbd> <kbd>c</kbd> <kbd>s</kbd> <kbd>g</kbd> <kbd>i</kbd></td><td>Global: quit / contacts / settings / new group / toggle details (disabled while editing text)</td></tr>
+      <tr><td><kbd>↑</kbd><kbd>↓</kbd> <kbd>→</kbd><kbd>Enter</kbd></td><td>Sidebar &amp; thread: move / open; thread scrolls</td></tr>
+      <tr><td><kbd>x</kbd> / <kbd>d</kbd> (+<kbd>y</kbd>)</td><td>Sidebar: close a chat (stays a contact) / delete contact or leave group with confirm</td></tr>
+      <tr><td><kbd>Enter</kbd>, <kbd>Ctrl</kbd>+<kbd>J</kbd></td><td>Composer: send / newline (<kbd>Shift</kbd>+<kbd>Enter</kbd> too on kitty-protocol terminals)</td></tr>
+      <tr><td><kbd>↑</kbd><kbd>↓</kbd> <kbd>Enter</kbd> <kbd>y</kbd> <kbd>i</kbd>/<kbd>Esc</kbd></td><td>Details pane: move / run action / confirm destructive ones / close</td></tr>
+      <tr><td><kbd>Enter</kbd> <kbd>e</kbd> <kbd>d</kbd> <kbd>a</kbd> <kbd>/</kbd></td><td>Contacts: chat-or-add / rename / delete / add / start filtering (plain keys act otherwise)</td></tr>
+      <tr><td><kbd>Tab</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd></td><td>Contact form: cycle fields / submit / cancel</td></tr>
+      <tr><td><kbd>Enter</kbd> (+ theme picker)</td><td>Settings: toggle, switch, or edit; Theme opens a picker with live preview</td></tr>
+      <tr><td><kbd>Enter</kbd> <kbd>Tab</kbd> <kbd>Esc</kbd></td><td>Group create: name → members (Enter adds, Tab creates, Esc back)</td></tr>
+      <tr><td><kbd>a</kbd> <kbd>d</kbd>+<kbd>y</kbd></td><td>Group members (admin): add / remove with confirm; nicks view: <kbd>Enter</kbd> edits</td></tr>
+      <tr><td><kbd>y</kbd> / <kbd>n</kbd> / <kbd>Esc</kbd></td><td>History-share prompt: share last 20 (re-encrypted) / decline; other keys ignored</td></tr>
+    </table>
+  </section>
+
+  <section class="doc" id="messages">
+    <h2>Messages &amp; receipts</h2>
+    <p>Opening a thread marks it read and sends receipts. Ticks: <code>…</code> pending, <code>✓</code> sent, <code>✓✓</code> read; group messages also show who has seen them. Timestamps default to 12-hour (<code>3:25 PM</code>), switchable to 24-hour in Settings; older messages get day prefixes (<code>Yesterday</code>, weekday, month/day).</p>
+  </section>
+
+  <section class="doc" id="formatting">
+    <h2>Formatting &amp; themes</h2>
+    <p>Markup travels inside your encrypted text and renders in each reader's own theme:</p>
+    <pre>$C1[first] $C2[second] $C3[third]   three emphasis levels, strongest first
+**bold**  `code`                     a lone * needs no escape</pre>
+    <p>Unclosed markers render literally; no nesting. Twelve themes ship out of the box — <code>moss</code> (default), <code>amber</code>, <code>ocean</code>, <code>mono</code>, <code>plum</code>, <code>ember</code>, <code>slate</code>, <code>contrast</code>, <code>monokai</code>, <code>dracula</code>, <code>nord</code>, <code>gruvbox</code> — picked with live preview in Settings. Try them on the <a href="index.html">home page</a>.</p>
+  </section>
+
+  <section class="doc" id="contacts">
+    <h2>Contacts &amp; nicknames</h2>
+    <p>The sidebar holds open chats; Contacts (<kbd>c</kbd>) holds everyone — start, rename, delete, or add by server user ID. Unknown senders appear automatically so replies just work. Your nickname and reveal toggles travel inside your encrypted envelopes, never visible to the server. A DM newcomer's advertised name is adopted as their alias while none is saved (your renames always win) — anyone can claim any name, so rename who you trust.</p>
+  </section>
+
+  <section class="doc" id="groups">
+    <h2>Group chats</h2>
+    <p>Create with <kbd>g</kbd> (up to 50 members): name it, pick members, <kbd>Tab</kbd> to create. Each message is sealed separately per member. The creator admins — adding/removing, renaming; leaving passes admin to the longest-tenured member. New members see only what arrives after joining, but can request recent history (online members approve per request). Your own nickname row sets what you advertise to that group; other rows are local pet names, never sent. Removed members keep what's already on their devices.</p>
+  </section>
+
+  <section class="doc" id="settings">
+    <h2>Settings</h2>
+    <p>All device-local, works offline: nickname (trimmed), reveal-in-groups and reveal-in-DMs toggles, theme picker, and 12/24-hour time format. Overrides: <code>HOST</code>/<code>PORT</code> endpoint, <code>YAPR_CA_FILE</code> to verify TLS instead of the staging default, <code>YAPR_DATA_DIR</code> for the database location.</p>
+  </section>
+
+  <section class="doc" id="trouble">
+    <h2>Troubleshooting</h2>
+    <p><code>yapr needs an interactive terminal</code> — run in a real terminal, not a pipe. Stuck <code>○</code> offline — check <code>HOST</code>/<code>PORT</code> and that the server is up. <code>UPGRADE_REQUIRED</code> — client/server protocol mismatch, upgrade both. <code>UNAUTH: signed in from another device</code> — one client per user at a time. Lost <code>identity.key</code> means new messages can't be decrypted — back it up.</p>
+  </section>
+
+  <section class="doc" id="data">
+    <h2>Data &amp; files</h2>
+    <p>SQLite database plus a <code>0600</code> device identity key in your OS data dir — history survives npm updates, schema migrates automatically. IDs anchor history and can't change; aliases can.</p>
+  </section>
+</div></main>
+<footer><div class="wrap"><span>yapr — terminal messenger</span><span><a href="index.html">Home</a> · <a href="security.html">Security</a></span></div></footer>
+<script src="theme.js"></script>
+</body>
+</html>

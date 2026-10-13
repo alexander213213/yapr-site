@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yapr — end-to-end encrypted terminal messenger</title>
+<meta name="description" content="yapr is a terminal SMS-style messenger with end-to-end encryption, group chats, and offline-first delivery.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">yapr</a>
+  <nav>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="manual.html">Manual</a>
+    <a href="security.html">Security</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <h1>SMS-style messaging, <span class="e1">in your terminal</span>, <span class="e2">encrypted end to end</span>.</h1>
+  <p class="lede">yapr is a keyboard-driven messenger that lives in a terminal window: direct and group chats, offline outbox with automatic retry, read receipts, nicknames, and twelve themes — with message content sealed so the relay only ever routes opaque blobs.</p>
+
+  <div class="term" role="img" aria-label="Mock yapr chat preview">
+    <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>&nbsp;yapr — live preview (try the themes below)</span></div>
+    <div class="term-body">
+      <span class="sender">Al</span>
+      <div class="bubble"><span class="e1">hey</span> <span class="e2">you</span> <span class="e3">there</span><span class="meta">3:25 PM</span></div><br>
+      <div class="bubble">shipping the <code>wrap fix</code> today<span class="meta">3:26 PM ✓✓</span></div>
+    </div>
+  </div>
+  <div class="themes" id="theme-switcher" role="group" aria-label="Preview theme"></div>
+
+  <h2>Install</h2>
+  <pre>npm install -g @sprunkzzz/yapr
+yapr   # registers on first launch — your numeric ID is in the header</pre>
+  <p>Requires Node.js ≥ 22 and a terminal. Share your ID and you're reachable.</p>
+
+  <h2>Why yapr</h2>
+  <div class="grid">
+    <div class="card"><h3>Encrypted by default</h3><p>X25519 + AES-256-GCM per message, sealed per recipient. Nicknames ride inside the ciphertext too.</p></div>
+    <div class="card"><h3>Offline-first</h3><p>No connection? Messages queue in a local outbox and flush on reconnect. Reads and receipts catch up.</p></div>
+    <div class="card"><h3>Real groups</h3><p>Up to 50 members, creator admins, per-member read tracking, nicknames, and approved history sharing for newcomers.</p></div>
+    <div class="card"><h3>Terminal-native</h3><p>Full keyboard flow, multiline composer, 12/24-hour timestamps, twelve themes with a live picker, inline markup.</p></div>
+    <div class="card"><h3>Yours locally</h3><p>SQLite store in your OS data dir — history survives updates. Automatic schema migrations.</p></div>
+    <div class="card"><h3>Honest security</h3><p>Staging transport is unverified until the domain lands — stated on every launch, documented <a href="security.html">here</a>.</p></div>
+  </div>
+
+  <h2>Thirty seconds to a first message</h2>
+  <pre>yapr              # launch, note your ID in the header
+c               # contacts → add your friend by their ID
+Enter           # open the chat, type, Enter to send</pre>
+  <p>Everything else lives in the <a href="manual.html">manual</a>.</p>
+</div></main>
+<footer><div class="wrap"><span>yapr — terminal messenger</span><span><a href="manual.html">Manual</a> · <a href="security.html">Security</a></span></div></footer>
+<script src="theme.js"></script>
+</body>
+</html>

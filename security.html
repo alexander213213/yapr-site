@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yapr security — what is encrypted, what is staging</title>
+<meta name="description" content="yapr's security model: end-to-end encrypted content, relay-visible metadata, staging transport posture, and identity backup.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">yapr</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="manual.html">Manual</a>
+    <a href="security.html" aria-current="page">Security</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Security, stated plainly</h1>
+  <p class="lede">No overclaiming. What's sealed, what's visible, and what's still staging.</p>
+
+  <h2>Sealed end to end</h2>
+  <p>Every message is sealed per recipient with X25519 key agreement + HKDF-SHA256 + AES-256-GCM, under a fresh random nonce per message. Your <span class="e1">nickname</span> rides inside the same sealed payload. The relay stores and routes <span class="e2">opaque ciphertext blobs only</span> — it cannot read content or names.</p>
+
+  <h2>Visible to the relay</h2>
+  <p>Routing metadata by necessity: sender and recipient IDs, message IDs, timestamps, group membership, delivery state. Public keys are fetched from the server directory on demand. If metadata exposure matters to you, assume the relay operator can see it.</p>
+
+  <h2>Staging transport (read this)</h2>
+  <p>Until the relay gets its domain, the client <span class="e3">skips TLS certificate verification</span> by default — and says so on every launch. Content stays E2EE-confidential regardless; what this concedes is <em>relay authentication</em> (a network attacker could impersonate the relay for metadata or availability). Point <code>YAPR_CA_FILE</code> at the relay cert to verify today; the default flips back to verify at the domain cutover.</p>
+
+  <h2>Yours to protect</h2>
+  <p>Your device identity key (<code>identity.key</code>, mode <code>0600</code>) decrypts everything addressed to you — lose it and new messages are unreadable; back it up. One client per user at a time: a second sign-in boots the first. Adopted contact aliases are unverified claims — rename anyone you need to trust.</p>
+</div></main>
+<footer><div class="wrap"><span>yapr — terminal messenger</span><span><a href="index.html">Home</a> · <a href="manual.html">Manual</a></span></div></footer>
+<script src="theme.js"></script>
+</body>
+</html>
