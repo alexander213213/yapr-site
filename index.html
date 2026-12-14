@@ -18,7 +18,7 @@
 </div></header>
 <main><div class="wrap">
   <h1>SMS-style messaging, <span class="e1">in your terminal</span>, <span class="e2">encrypted end to end</span>.</h1>
-  <p class="lede">yapr is a keyboard-driven messenger that lives in a terminal window: direct and group chats, offline outbox with automatic retry, read receipts, nicknames, and twelve themes — with message content sealed so the relay only ever routes opaque blobs.</p>
+  <p class="lede">yapr is a keyboard-driven messenger that lives in a terminal window: direct and group chats, offline outbox with automatic retry, read receipts, desktop and phone notifications, nicknames, and twelve themes — with message content sealed so the relay only ever routes opaque blobs.</p>
 
   <div class="term" role="img" aria-label="Mock yapr chat preview">
     <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>&nbsp;yapr — live preview (try the themes below)</span></div>
@@ -40,7 +40,7 @@ yapr   # registers on first launch — your numeric ID is in the header</pre>
     <div class="card"><h3>Encrypted by default</h3><p>X25519 + AES-256-GCM per message, sealed per recipient. Nicknames ride inside the ciphertext too.</p></div>
     <div class="card"><h3>Offline-first</h3><p>No connection? Messages queue in a local outbox and flush on reconnect. Reads and receipts catch up.</p></div>
     <div class="card"><h3>Real groups</h3><p>Up to 50 members, creator admins, per-member read tracking, nicknames, and approved history sharing for newcomers.</p></div>
-    <div class="card"><h3>Terminal-native</h3><p>Full keyboard flow, multiline composer, 12/24-hour timestamps, twelve themes with a live picker, inline markup.</p></div>
+    <div class="card"><h3>Terminal-native</h3><p>Full keyboard flow, multiline composer, 12/24-hour timestamps, twelve themes with a live picker, inline markup, and native notifications on Windows, macOS, Linux and Android (Termux).</p></div>
     <div class="card"><h3>Yours locally</h3><p>SQLite store in your OS data dir — history survives updates. Automatic schema migrations.</p></div>
     <div class="card"><h3>Honest security</h3><p>Staging transport is unverified until the domain lands — stated on every launch, documented <a href="security.html">here</a>.</p></div>
   </div>

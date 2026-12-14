@@ -25,6 +25,7 @@
     <a href="#formatting">Formatting &amp; themes</a>
     <a href="#contacts">Contacts &amp; nicknames</a>
     <a href="#groups">Group chats</a>
+    <a href="#notifications">Notifications</a>
     <a href="#settings">Settings</a>
     <a href="#trouble">Troubleshooting</a>
     <a href="#data">Data &amp; files</a>
@@ -72,14 +73,24 @@
     <p>Create with <kbd>g</kbd> (up to 50 members): name it, pick members, <kbd>Tab</kbd> to create. Each message is sealed separately per member. The creator admins — adding/removing, renaming; leaving passes admin to the longest-tenured member. New members see only what arrives after joining, but can request recent history (online members approve per request). Your own nickname row sets what you advertise to that group; other rows are local pet names, never sent. Removed members keep what's already on their devices.</p>
   </section>
 
+  <section class="doc" id="notifications">
+    <h2>Notifications</h2>
+    <p>New messages raise a system notification, except in the chat you're actively typing in (an open chat left untouched for a minute notifies again). A burst, such as the backlog after reconnecting, collapses into one. Message text is hidden by default, showing only who wrote and how many; turn on <em>Show message text in notifications</em> in Settings to include it. If the notifier is missing or fails, yapr rings the terminal bell instead until restarted.</p>
+    <pre>Windows        built in (toasts are labelled "Windows PowerShell")
+macOS          built in; allow your terminal under System Settings → Notifications
+Linux / BSD    needs notify-send: libnotify-bin (Debian/Ubuntu) or libnotify
+Android        Termux + the Termux:API app (same store), then: pkg install termux-api</pre>
+    <p>Notifications only fire while yapr is running.</p>
+  </section>
+
   <section class="doc" id="settings">
     <h2>Settings</h2>
-    <p>All device-local, works offline: nickname (trimmed), reveal-in-groups and reveal-in-DMs toggles, theme picker, and 12/24-hour time format. Overrides: <code>HOST</code>/<code>PORT</code> endpoint, <code>YAPR_CA_FILE</code> to verify TLS instead of the staging default, <code>YAPR_DATA_DIR</code> for the database location.</p>
+    <p>All device-local, works offline: nickname (trimmed), reveal-in-groups and reveal-in-DMs toggles, theme picker, 12/24-hour time format, notifications on/off, and message text in notifications. Overrides: <code>HOST</code>/<code>PORT</code> endpoint, <code>YAPR_CA_FILE</code> to verify TLS instead of the staging default, <code>YAPR_DATA_DIR</code> for the database location.</p>
   </section>
 
   <section class="doc" id="trouble">
     <h2>Troubleshooting</h2>
-    <p><code>yapr needs an interactive terminal</code> — run in a real terminal, not a pipe. Stuck <code>○</code> offline — check <code>HOST</code>/<code>PORT</code> and that the server is up. <code>UPGRADE_REQUIRED</code> — client/server protocol mismatch, upgrade both. <code>UNAUTH: signed in from another device</code> — one client per user at a time. Lost <code>identity.key</code> means new messages can't be decrypted — back it up.</p>
+    <p><code>yapr needs an interactive terminal</code> — run in a real terminal, not a pipe. Stuck <code>○</code> offline — check <code>HOST</code>/<code>PORT</code> and that the server is up. <code>UPGRADE_REQUIRED</code> — client/server protocol mismatch, upgrade both. <code>UNAUTH: signed in from another device</code> — one client per user at a time. Lost <code>identity.key</code> means new messages can't be decrypted — back it up. Only a bell, no notification — the notifier is missing: on Android run <code>pkg install termux-api</code> (the Termux:API app alone isn't enough), on Linux install <code>libnotify</code>, then restart yapr.</p>
   </section>
 
   <section class="doc" id="data">

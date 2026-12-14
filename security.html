@@ -30,7 +30,7 @@
   <p>Until the relay gets its domain, the client <span class="e3">skips TLS certificate verification</span> by default — and says so on every launch. Content stays E2EE-confidential regardless; what this concedes is <em>relay authentication</em> (a network attacker could impersonate the relay for metadata or availability). Point <code>YAPR_CA_FILE</code> at the relay cert to verify today; the default flips back to verify at the domain cutover.</p>
 
   <h2>Yours to protect</h2>
-  <p>Your device identity key (<code>identity.key</code>, mode <code>0600</code>) decrypts everything addressed to you — lose it and new messages are unreadable; back it up. One client per user at a time: a second sign-in boots the first. Adopted contact aliases are unverified claims — rename anyone you need to trust.</p>
+  <p>Your device identity key (<code>identity.key</code>, mode <code>0600</code>) decrypts everything addressed to you — lose it and new messages are unreadable; back it up. One client per user at a time: a second sign-in boots the first. Adopted contact aliases are unverified claims — rename anyone you need to trust. Notifications go through your OS and stay in its notification history: by default they carry only the chat name and a count, and message text appears there only if you turn on preview in Settings.</p>
 </div></main>
 <footer><div class="wrap"><span>yapr — terminal messenger</span><span><a href="index.html">Home</a> · <a href="manual.html">Manual</a></span></div></footer>
 <script src="theme.js"></script>
